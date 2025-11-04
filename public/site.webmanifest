@@ -1,0 +1,8 @@
+{
+  "name": "Coral Triangle",
+  "short_name": "Coral Triangle",
+  "description": "Quick access to open-source stack for Coral Triangle",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}
