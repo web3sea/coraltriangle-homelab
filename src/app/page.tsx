@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { Moon, Sun } from "lucide-react"
 import { services } from "@/fake-data"
+import Script from "next/script"
 
 
 export default function Home() {
@@ -19,6 +20,8 @@ export default function Home() {
     }
   }, [])
 
+
+
   useEffect(() => {
     if (!mounted) return
     const root = document.documentElement
@@ -32,10 +35,45 @@ export default function Home() {
 
   const toggleDarkMode = () => setIsDark(!isDark)
 
+
+  useEffect(() => {
+    const BASE_URL = "https://chat.coraltriangle.dev";
+    // Check if script is already present
+    if (document.getElementById("chatwoot-script")) return;
+
+    const script = document.createElement("script");
+    script.id = "chatwoot-script";
+    script.src = `${BASE_URL}/packs/js/sdk.js`;
+    script.async = true;
+    script.onload = function () {
+      // Properly type window to avoid TypeScript error
+      interface ChatwootWindow extends Window {
+        chatwootSDK?: {
+          run?: (config: { websiteToken: string; baseUrl: string }) => void
+        }
+      }
+      const chatwootWindow = window as ChatwootWindow
+      chatwootWindow.chatwootSDK?.run?.({
+        websiteToken: "m4WXvGXv8RNViME3UdY9pF4n",
+        baseUrl: BASE_URL,
+      })
+    document.body.appendChild(script);
+
+    // Cleanup if component unmounts
+    return () => {
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }}, []);
+
+
   if (!mounted) return null
+
 
   return (
     <main className="min-h-screen bg-background transition-colors duration-300">
+      {/* Chatwoot script is injected dynamically above */}
       <div className="fixed top-4 right-4 z-50">
         <button
           onClick={toggleDarkMode}
