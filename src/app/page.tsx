@@ -79,8 +79,13 @@ export default function Home() {
               href={service.link}
               target={service.link !== "#" ? "_blank" : undefined}
               rel={service.link !== "#" ? "noopener noreferrer" : undefined}
+              onClick={(e) => {
+                if (service.status === "coming_soon") {
+                  e.preventDefault()
+                }
+              }}
               className={`group relative ${
-                service.status === "coming_soon" ? "opacity-50 cursor-not-allowed pointer-events-none" : ""
+                service.status === "coming_soon" ? "opacity-50 cursor-not-allowed" : ""
               }`}
             >
               <div
