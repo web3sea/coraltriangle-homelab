@@ -88,7 +88,7 @@ export const services: Service[] = [
       title: "Beszel",
       description: "Lightweight server monitoring platform that includes Docker statistics, historical data, and alert functions.",
       logo: "https://i0.wp.com/vps.jinqians.com/wp-content/uploads/2025/04/000.webp?resize=930%2C613&ssl=1",
-      status: "coming_soon",
+      status: "active",
       link: "https://beszei.coraltriangle.dev",
     },
     {
